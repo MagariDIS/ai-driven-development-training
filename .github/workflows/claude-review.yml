@@ -24,7 +24,7 @@ jobs:
       - name: シークレット未登録の通知
         if: env.HAS_KEY != 'true'
         run: echo "::notice::ANTHROPIC_API_KEY / CLAUDE_CODE_OAUTH_TOKEN が未登録のため、Claude のレビューをスキップしました"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.HAS_KEY == 'true'
         with:
           fetch-depth: 0
