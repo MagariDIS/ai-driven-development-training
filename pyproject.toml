@@ -1,0 +1,12 @@
+[project]
+name = "estimate"
+version = "0.1.0"
+description = "並列開発講習の練習用：見積金額の計算と単位換算"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

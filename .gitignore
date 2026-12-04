@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+uv.lock
+
+# 秘密情報（コミットしない）
+.env
+
+# Claude Code が作る worktree
+.claude/worktrees/
+# 手動で作る worktree の置き場（講習の手順で使う）
+.worktrees/

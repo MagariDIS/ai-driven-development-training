@@ -1,0 +1,39 @@
+name: CI
+
+# いつ実行するか
+#   - PR：作成・push・開き直し・Ready for review のとき。Draft の間は実行しない
+#   - 文書（docs/**、*.md）だけの変更では実行しない
+#   - main への push（マージ）では実行しない。main を検査したいときは Actions 画面から手動で実行する
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+# 同じPRで新しいpushが来たら、古い実行は止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
+    name: テスト (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest # GitHub 側の仮想マシン（ランナー）で動く
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3つの版を別々のランナーで同時に動かす
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 依存パッケージのインストール
+        run: pip install pytest
+      - name: テストの実行
+        run: pytest -v

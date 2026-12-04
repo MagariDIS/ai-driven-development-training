@@ -1,0 +1,2 @@
+# 新しい worktree を作るとき、gitignore されていてもコピーするファイル
+.env
