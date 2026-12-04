@@ -12,7 +12,7 @@
 3. Issue ごとに worktree を作り、それぞれで AI のセッションを起動して作業させる（手順は下）
 4. それぞれ PR を出す。本文に `closes #番号` を書く
 5. CI（テスト）が3つとも緑になり、AI のレビューを読んでから Squash and merge する
-6. 1本目をマージしたら、もう一方の worktree で `git fetch origin` と `git rebase origin/main` を行ってから2本目をマージする
+6. 1本目をマージしたら、もう一方の worktree で `git fetch origin` と `git rebase origin/main` を行ってから2本目をマージする（rebase したブランチは `git push --force-with-lease` で push し直す。自分だけが触っているブランチに限る）
 
 余裕があれば、`03-discount.md` と `04-rounding.md` を並列で進め、コンフリクトが起きる様子と解消の手順を確かめてください（この2件は同じ関数を触るので、本来は並列にしない作業です）。
 
@@ -105,4 +105,5 @@ API キーはシークレットにだけ登録し、ファイルに書いてコ�
 | main で直接作業してしまった | `git stash` → `git switch -c <新しいブランチ>` → `git stash pop` |
 | 違うブランチにコミットした（push 前） | `git reset --soft HEAD~1` で取り消し、正しいブランチで commit し直す |
 | push した後に戻したい | `git revert <コミットのハッシュ>`（履歴を書き換えずに打ち消す） |
+| rebase した後に push できない | 自分だけのブランチなら `git push --force-with-lease`（共有ブランチでは使わない） |
 | worktree のフォルダを手で消してしまった | `git worktree prune` で管理情報を整理する |
