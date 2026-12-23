@@ -18,6 +18,21 @@
 
 ## 準備
 
+作業環境は2つから選べます。**会社PCにインストール制限がある場合は A を選んでください。**
+
+### A. Codespaces（ブラウザだけ・インストール不要）
+
+複製したリポジトリで、緑色の **Code** ボタン → **Codespaces** タブ → **Create codespace on main**。
+
+ブラウザ上に VS Code が開き、Python・pytest・`gh`・Claude Code が入った状態で始められます。初回の作成は3〜5分ほどかかります（2回目以降は数十秒）。
+
+- 開いたら、ターミナルで `pytest -v` が動くことを確認してください
+- Claude Code は初回だけ `claude` を実行してブラウザで認証します
+- Codex を使う場合は `bash .devcontainer/install-codex.sh` を実行します
+- **使い終わったら必ず停止してください**（右下の Codespaces → Stop current codespace）。個人アカウントの無料枠は月120コア時間（2コアのマシンで60時間）で、停止しないと消費し続けます
+
+### B. 手元のPC
+
 - Git と GitHub CLI（`gh`）をインストールし、`gh auth login` でログインする
 - Claude Code か Codex CLI のどちらかを使えるようにする
 - 手元でテストを流すなら Python 3.11 以上と pytest（流さなくても、PR を出せば GitHub 側でテストが走ります）
