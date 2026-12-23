@@ -1,0 +1,46 @@
+{
+  "name": "AI駆動開発講習",
+
+  // Python 3.12。CI は 3.11 / 3.12 / 3.13 で動かすので、
+  // ここで通れば CI もだいたい通る。
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+  "features": {
+    // gh pr create などで使う
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    // Claude Code の feature が Node.js を必要とするため先に入れる
+    "ghcr.io/devcontainers/features/node:1": {},
+    // Claude Code CLI（公式 feature）。使うには Pro / Max / Team / Enterprise
+    // いずれかのアカウントが要る。初回は `claude` を実行して認証する
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        // テストタブから pytest を実行できるようにする
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestArgs": ["tests"],
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        // .gitattributes に合わせる（Windows から開いても LF のまま）
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // 2コアを下限にして、無料枠にやさしい最小マシンを既定にする。
+  // 個人アカウントの無料枠は月120コア時間（2コアなら60時間）。
+  "hostRequirements": {
+    "cpus": 2
+  },
+
+  "remoteUser": "vscode"
+}

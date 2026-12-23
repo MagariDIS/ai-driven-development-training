@@ -9,7 +9,13 @@ on:
 
 jobs:
   claude:
-    if: contains(github.event.comment.body, '@claude')
+    # 書き込み権限のある人のコメントだけで動かす。
+    # claude-code-action 自体にも write 権限の確認はあるが、
+    # public にした場合はここで止めればジョブ自体が起動しない。
+    if: >-
+      contains(github.event.comment.body, '@claude') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+               github.event.comment.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
